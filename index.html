@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <!-- 確保手機端完美適配 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>紫微斗數記憶攻略</title>
+    <!-- 引入 Tailwind CSS 以快速構建美觀介面 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自訂主題色與動畫 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc; /* Slate 50 */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 隱藏捲軸但保持可捲動 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 閃卡翻轉動畫設定 */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        .flashcard-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+
+        /* 原生 details/summary 的美化 */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: slideDown 0.3s ease-in-out;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 底部導覽列安全區 (iPhone 瀏海/底部條適配) */
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- 頂部標題列 -->
+    <header class="bg-indigo-900/80 backdrop-blur-md shadow-lg z-10 sticky top-0 flex-shrink-0">
+        <div class="px-4 py-4 flex items-center justify-center">
+            <h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-300">
+                🔮 紫微斗數記憶 App
+            </h1>
+        </div>
+    </header>
+
+    <!-- 主要內容區 (可捲動) -->
+    <main class="flex-1 overflow-y-auto no-scrollbar pb-24 relative" id="main-content">
+        
+        <!-- 頁籤 1：基礎 (地圖與角色) -->
+        <section id="tab-basic" class="tab-section p-4 space-y-4">
+            <h2 class="text-2xl font-bold mb-4 text-purple-300 border-b border-purple-800 pb-2">第一關：基礎地圖與角色</h2>
+            
+            <div class="bg-slate-800 rounded-xl shadow-lg p-4">
+                <h3 class="text-lg font-bold text-purple-400 mb-2">🗺️ 十二宮位順序</h3>
+                <p class="text-slate-300 mb-2 text-sm">請逆時針背誦，當作七言絕句：</p>
+                <div class="bg-slate-900 p-3 rounded-lg text-center font-mono text-purple-200 tracking-widest text-lg">
+                    命兄夫子 財疾遷<br>
+                    友官田福 父
+                </div>
+            </div>
+
+            <details class="bg-slate-800 rounded-xl shadow-lg group">
+                <summary class="p-4 font-bold text-lg text-purple-400 cursor-pointer flex justify-between items-center">
+                    👑 領導型 (皇家高層)
+                    <span class="text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="p-4 pt-0 text-slate-300 space-y-2 text-sm border-t border-slate-700 mt-2">
+                    <p><strong class="text-yellow-400">紫微 (皇帝)</strong>：愛面子、尊貴、需人輔佐(耳根軟)。</p>
+                    <p><strong class="text-yellow-400">天府 (王后)</strong>：管錢、保守、包容、喜歡安定享受。</p>
+                </div>
+            </details>
+
+            <details class="bg-slate-800 rounded-xl shadow-lg group">
+                <summary class="p-4 font-bold text-lg text-red-400 cursor-pointer flex justify-between items-center">
+                    ⚔️ 開創型 (殺破狼)
+                    <span class="text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="p-4 pt-0 text-slate-300 space-y-2 text-sm border-t border-slate-700 mt-2">
+                    <p><strong class="text-red-300">七殺 (大將軍)</strong>：衝鋒陷陣、果斷、殺氣重 (勇氣)。</p>
+                    <p><strong class="text-red-300">破軍 (敢死隊)</strong>：先破壞再建設、叛逆、消耗 (破壞)。</p>
+                    <p><strong class="text-red-300">貪狼 (交際花)</strong>：多才多藝、慾望強、桃花、公關 (慾望)。</p>
+                </div>
+            </details>
+
+            <details class="bg-slate-800 rounded-xl shadow-lg group">
+                <summary class="p-4 font-bold text-lg text-blue-400 cursor-pointer flex justify-between items-center">
+                    🛡️ 支援合作型 (文臣武將)
+                    <span class="text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="p-4 pt-0 text-slate-300 space-y-2 text-sm border-t border-slate-700 mt-2">
+                    <p><strong class="text-blue-300">天相 (宰相/印章)</strong>：皇帝秘書、重外表、容易被影響。</p>
+                    <p><strong class="text-blue-300">武曲 (財神/武將)</strong>：行動力強財星、重規則、直來直往。</p>
+                    <p><strong class="text-blue-300">廉貞 (監察委員)</strong>：亦正亦邪、有條理(囚星)、善交際(次桃花)。</p>
+                </div>
+            </details>
+
+            <details class="bg-slate-800 rounded-xl shadow-lg group">
+                <summary class="p-4 font-bold text-lg text-green-400 cursor-pointer flex justify-between items-center">
+                    🧠 輔助思考型 (幕僚民生)
+                    <span class="text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="p-4 pt-0 text-slate-300 space-y-2 text-sm border-t border-slate-700 mt-2">
+                    <p><strong class="text-green-300">天機 (軍師/企劃)</strong>：聰明、變動快、像CPU轉不停。</p>
+                    <p><strong class="text-green-300">太陽 (發言人)</strong>：熱情博愛、燃燒自己、主男性。</p>
+                    <p><strong class="text-green-300">太陰 (媽媽/房產)</strong>：溫柔細膩、慢慢累積財富、主女性。</p>
+                    <p><strong class="text-green-300">天同 (小孩子)</strong>：隨遇而安、慵懶、喜歡吃喝玩樂。</p>
+                    <p><strong class="text-green-300">天梁 (老爺爺)</strong>：愛說教、愛照顧人、逢凶化吉。</p>
+                    <p><strong class="text-green-300">巨門 (名嘴/律師)</strong>：靠嘴巴、多疑、容易有口舌是非。</p>
+                </div>
+            </details>
+        </section>
+
+        <!-- 頁籤 2：魔法 (天干四化) -->
+        <section id="tab-magic" class="tab-section hidden p-4 space-y-4">
+            <h2 class="text-2xl font-bold mb-4 text-pink-300 border-b border-pink-800 pb-2">第二關：天干四化魔法陣</h2>
+            
+            <div class="bg-slate-800 rounded-xl p-4 text-sm text-slate-300">
+                <p>魔法發動順序永遠是：<br>
+                <span class="text-green-400">🌸 祿 (Buff/錢)</span> ➔ <span class="text-red-400">🔥 權 (升級/掌控)</span> ➔ <span class="text-yellow-400">✨ 科 (名聲/防禦)</span> ➔ <span class="text-gray-400">☠️ 忌 (Debuff/卡關)</span></p>
+            </div>
+
+            <!-- 天干手風琴 -->
+            <div class="space-y-3">
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">⚔️ 甲干：阿【甲】受傷了</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：廉、破、武、陽<br>劇場：被打得【臉破無羊】(臉破相，無法養羊)</div></details>
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">🤖 乙干：【乙】太宇宙機器人</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：機、梁、紫、陰<br>劇場：有一隻【機娘紫鷹】(飛不起來的老鷹)</div></details>
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">✈️ 丙干：【丙】哥出國玩</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：同、機、昌、廉<br>劇場：兩人在【同機唱戀】歌 (唱太難聽引發糾紛)</div></details>
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">🚜 丁干：小【丁】的果園</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：陰、同、機、巨<br>劇場：使用【櫻桃機具】(機具噪音巨大吵死人)</div></details>
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">🦅 戊干：【戊】影神偷</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：貪、陰、右、機<br>劇場：老鷹攻擊機器【貪鷹右擊】(導致機器當機)</div></details>
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">🐎 己干：自【己】是武士</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：武、貪、梁、曲<br>劇場：貪圖一匹好馬【武貪良駒】(馬跑太快摔斷腿)</div></details>
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">👴 庚干：【庚】爺爺養寵物</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：陽、武、陰、同<br>劇場：在後院裡【養武鷹童】(老鷹很好，但小童生病)</div></details>
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">🎤 辛干：【辛】苦的明星</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：巨、日、曲、昌<br>劇場：怕曬黑而【拒日去唱】歌 (結果忘詞了)</div></details>
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">🥷 壬干：【壬】者遇襲</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：梁、紫、左、武<br>劇場：大喊【娘子！左武！】(還是被武器砍傷)</div></details>
+                <details class="bg-slate-800 rounded-xl group"><summary class="p-3 font-bold text-pink-300">👻 癸干：貪心的水【癸】</summary><div class="p-3 text-sm text-slate-300 border-t border-slate-700">口訣：破、巨、陰、貪<br>劇場：把印章破壞掉【破鉅印貪】(貪污被抓去關)</div></details>
+            </div>
+        </section>
+
+        <!-- 頁籤 3：動態 (大限流年) -->
+        <section id="tab-dynamic" class="tab-section hidden p-4 space-y-4">
+            <h2 class="text-2xl font-bold mb-4 text-blue-300 border-b border-blue-800 pb-2">第三關：時間與飛星</h2>
+            
+            <div class="bg-slate-800 rounded-xl p-4">
+                <h3 class="text-lg font-bold text-blue-400 mb-2">⏳ 系統一：大限 (10年)</h3>
+                <p class="text-sm text-slate-300">你的「十年專屬資料片」。大限命宮走到哪，這 10 年的主線任務就在哪。</p>
+            </div>
+
+            <div class="bg-slate-800 rounded-xl p-4">
+                <h3 class="text-lg font-bold text-blue-400 mb-2">🌦️ 系統二：流年 (1年)</h3>
+                <p class="text-sm text-slate-300">伺服器的年度更新。生肖決定流年命宮位置。<br><br>
+                <strong>疊疊樂法</strong>：今年的你(流年)，踩在本命盤的哪個宮位，那就是今年的重點事件。</p>
+            </div>
+
+            <div class="bg-slate-800 rounded-xl p-4">
+                <h3 class="text-lg font-bold text-blue-400 mb-2">🚀 系統三：飛星 (指向飛彈)</h3>
+                <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+                    <li><strong>發射地(宮位)</strong>：事情起因。</li>
+                    <li><strong>飛彈(四化)</strong>：祿(緣分/給予)、忌(糾結/麻煩)。</li>
+                    <li><strong>命中地</strong>：承受方與結果。</li>
+                </ul>
+            </div>
+
+            <div class="bg-indigo-900/50 border border-indigo-500 rounded-xl p-4 text-center mt-4">
+                <h3 class="font-bold text-indigo-300 mb-1">🏆 終極解盤定律</h3>
+                <p class="text-sm font-bold text-white">本命看格局，大限看吉凶，流年看應期。</p>
+            </div>
+        </section>
+
+        <!-- 頁籤 4：閃卡 (測驗) -->
+        <section id="tab-flashcards" class="tab-section hidden p-4 h-full flex flex-col justify-center -mt-8">
+            <h2 class="text-xl font-bold mb-6 text-center text-amber-300">大限流年飛星 記憶測驗</h2>
+            
+            <!-- 閃卡容器 -->
+            <div class="w-full max-w-sm mx-auto h-64 perspective-1000 cursor-pointer" onclick="flipCard()">
+                <div id="flashcard-inner" class="flashcard-inner relative w-full h-full transform-style-3d">
+                    <!-- 正面 (問題) -->
+                    <div class="absolute w-full h-full backface-hidden bg-slate-800 border-2 border-slate-700 rounded-2xl shadow-xl flex items-center justify-center p-6 text-center">
+                        <p id="fc-front-text" class="text-xl font-bold text-white">點擊開始測驗</p>
+                        <p class="absolute bottom-4 text-xs text-slate-500 flex items-center gap-1">
+                            <span>👆</span> 點擊翻轉
+                        </p>
+                    </div>
+                    <!-- 背面 (答案) -->
+                    <div class="absolute w-full h-full backface-hidden bg-indigo-800 border-2 border-indigo-600 rounded-2xl shadow-xl flex items-center justify-center p-6 text-center rotate-y-180">
+                        <p id="fc-back-text" class="text-lg font-medium text-white overflow-y-auto max-h-full no-scrollbar">準備好迎接挑戰了嗎？</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 控制列 -->
+            <div class="flex justify-between items-center w-full max-w-sm mx-auto mt-8 px-2">
+                <button onclick="prevCard()" class="px-4 py-2 bg-slate-700 rounded-lg active:bg-slate-600 transition-colors">◀ 上一張</button>
+                <span id="fc-counter" class="text-slate-400 font-mono">0 / 0</span>
+                <button onclick="nextCard()" class="px-4 py-2 bg-purple-600 rounded-lg active:bg-purple-500 transition-colors font-bold">下一張 ▶</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部導覽列 -->
+    <nav class="bg-slate-900 border-t border-slate-800 absolute bottom-0 w-full flex-shrink-0 z-20 pb-safe">
+        <div class="flex justify-around items-center h-16">
+            <button onclick="switchTab('basic')" id="nav-basic" class="nav-btn flex flex-col items-center justify-center w-1/4 text-purple-400">
+                <span class="text-xl mb-1">🗺️</span>
+                <span class="text-[10px] font-bold">角色地圖</span>
+            </button>
+            <button onclick="switchTab('magic')" id="nav-magic" class="nav-btn flex flex-col items-center justify-center w-1/4 text-slate-500 hover:text-purple-400 transition-colors">
+                <span class="text-xl mb-1">🌀</span>
+                <span class="text-[10px] font-bold">四化魔法</span>
+            </button>
+            <button onclick="switchTab('dynamic')" id="nav-dynamic" class="nav-btn flex flex-col items-center justify-center w-1/4 text-slate-500 hover:text-purple-400 transition-colors">
+                <span class="text-xl mb-1">⏳</span>
+                <span class="text-[10px] font-bold">動態飛星</span>
+            </button>
+            <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn flex flex-col items-center justify-center w-1/4 text-slate-500 hover:text-amber-400 transition-colors">
+                <span class="text-xl mb-1">🗂️</span>
+                <span class="text-[10px] font-bold">閃卡測驗</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // --- 頁籤切換邏輯 ---
+        function switchTab(tabId) {
+            // 隱藏所有 section
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            // 顯示選中的 section
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            
+            // 重置所有 nav 按鈕顏色
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-purple-400', 'text-amber-400');
+                btn.classList.add('text-slate-500');
+            });
+
+            // 設定啟用的 nav 按鈕顏色
+            const activeBtn = document.getElementById('nav-' + tabId);
+            activeBtn.classList.remove('text-slate-500');
+            if(tabId === 'flashcards') {
+                activeBtn.classList.add('text-amber-400');
+            } else {
+                activeBtn.classList.add('text-purple-400');
+            }
+
+            // 滾動到頂部
+            document.getElementById('main-content').scrollTop = 0;
+        }
+
+        // --- 閃卡系統邏輯 ---
+        const flashcardsData = [
+            {"front": "大限", "back": "代表每 10 年更換一次的「主線任務地圖」或大運。"},
+            {"front": "本命盤", "back": "代表一個人一生的總體質、DNA與先天格局。"},
+            {"front": "大限盤", "back": "代表這 10 年的「暫時身分」與「主要場景」。"},
+            {"front": "大限命宮重疊本命財帛", "back": "這 10 年生活重心都圍繞「賺錢、理財、價值觀」。"},
+            {"front": "流年", "back": "年度運勢，全伺服器玩家共同經歷的年度天氣。"},
+            {"front": "流年命宮在哪？", "back": "看今年的生肖年(地支)，所有人的流年命宮都在同一位。"},
+            {"front": "疊疊樂理論 (疊宮)", "back": "將流年宮位疊加在本命/大限宮位上，推演今年事件。"},
+            {"front": "流年命宮重疊本命夫妻", "back": "今年整個人注意力都放在感情、婚姻或尋找另一半上。"},
+            {"front": "飛星系統", "back": "最高級「因果推論法」，宮干發射四化飛彈影響其他宮。"},
+            {"front": "發射地 vs 命中地", "back": "發射地：事情起因 (誰發射)。\n命中地：事情結果 (承受方)。"},
+            {"front": "飛「祿」", "back": "示好、給資源、緣分連結（補血彈）。"},
+            {"front": "飛「忌」", "back": "執著、欠債、麻煩、黏住（最強追蹤黏著彈）。"},
+            {"front": "命宮 化忌入 夫妻宮", "back": "在乎另一半，控制慾強，或覺得欠對方，易為情痛苦。"},
+            {"front": "交友 化祿入命 / 化忌入財", "back": "朋友表面對你示好(祿)，背後卻坑你的錢(忌)。"},
+            {"front": "解盤黃金定律", "back": "本命看格局，大限看吉凶，流年看應期。"},
+            {"front": "我宮", "back": "命、財、官、田、疾、福 (自己、錢財、家)。"},
+            {"front": "他宮", "back": "兄、夫、子、交、父 (屬於別人)。"},
+            {"front": "祿入我宮 vs 他宮", "back": "祿入我宮是「真賺」；祿入他宮是「別人賺」。"}
+        ];
+
+        let currentCardIndex = 0;
+        let isFlipped = false;
+
+        const cardInner = document.getElementById('flashcard-inner');
+        const frontText = document.getElementById('fc-front-text');
+        const backText = document.getElementById('fc-back-text');
+        const counterText = document.getElementById('fc-counter');
+
+        function updateCardDisplay() {
+            // 如果目前是翻開狀態，先翻轉回來，等動畫結束再換字
+            if (isFlipped) {
+                cardInner.classList.remove('rotate-y-180');
+                isFlipped = false;
+                setTimeout(() => {
+                    setCardContent();
+                }, 300); // 配合 CSS transition 速度的一半
+            } else {
+                setCardContent();
+            }
+        }
+
+        function setCardContent() {
+            const card = flashcardsData[currentCardIndex];
+            frontText.innerText = card.front;
+            backText.innerText = card.back;
+            counterText.innerText = `${currentCardIndex + 1} / ${flashcardsData.length}`;
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                cardInner.classList.add('rotate-y-180');
+            } else {
+                cardInner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % flashcardsData.length;
+            updateCardDisplay();
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + flashcardsData.length) % flashcardsData.length;
+            updateCardDisplay();
+        }
+
+        // 初始載入閃卡內容
+        setCardContent();
+
+    </script>
+</body>
+</html>
